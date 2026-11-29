@@ -26,7 +26,7 @@
   },
   "devDependencies": {
     "@argos-ci/cli": "^6.16.0",
-    "@argos-ci/playwright": "^7.10.2",
+    "@argos-ci/playwright": "^7.10.3",
     "@biomejs/biome": "2.6.9",
     "@markuplint/jsx-parser": "5.6.1",
     "@markuplint/react-spec": "5.6.1",
