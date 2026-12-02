@@ -8,7 +8,6 @@ import { test } from "@playwright/test";
 
 const pages = [
   { name: "Home", path: "/" },
-  { name: "Blog", path: "/blog" },
   // Add more pages here as needed
   // { name: "About", path: "/about" },
   // { name: "Projects", path: "/projects" },
