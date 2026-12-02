@@ -191,9 +191,6 @@ importers:
       '@tailwindcss/vite':
         specifier: 4.3.5
         version: 4.3.5(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))
-      '@types/node':
-        specifier: 22.20.7
-        version: 22.20.7
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)
@@ -203,9 +200,6 @@ importers:
       tailwindcss:
         specifier: 4.3.5
         version: 4.3.5
-      typescript:
-        specifier: 7.0.2
-        version: 7.0.2
     devDependencies:
       '@argos-ci/cli':
         specifier: ^6.16.0
@@ -216,21 +210,21 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.9
         version: 2.6.9
-      '@markuplint/jsx-parser':
-        specifier: 5.6.1
-        version: 5.6.1(typescript@7.0.2)
-      '@markuplint/react-spec':
-        specifier: 5.6.1
-        version: 5.6.1
       '@playwright/test':
         specifier: ^1.65.1
         version: 1.65.1
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       markuplint:
         specifier: 5.6.1
         version: 5.6.1(@markuplint/astro-parser@5.4.0)(@markuplint/jsx-parser@5.6.1(typescript@7.0.2))(@markuplint/mdx-parser@5.4.0)(@markuplint/pretenders@5.4.0(@typescript-eslint/types@8.71.1)(eslint@10.12.0(jiti@2.7.0)))(@markuplint/svelte-parser@5.4.0(@typescript-eslint/types@8.71.1))(@markuplint/vue-parser@5.4.0(eslint@10.12.0(jiti@2.7.0)))
       npm-run-all2:
         specifier: 9.1.0
         version: 9.1.0
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
 
 packages:
 
@@ -879,10 +873,6 @@ packages:
     resolution: {integrity: sha512-Sg44laYBF1LGcRY+Tj+kCDQruqpO08QBYm9xv+mGuQK3FszlkmHlsnGCDob6/eYOnycSFMDdKagUyUC7N1HOrQ==}
     engines: {node: '>=24'}
     hasBin: true
-
-  '@markuplint/react-spec@5.6.1':
-    resolution: {integrity: sha512-GAn+K5t8NNr5LtntcfzSHQUOmNKB3JK96eq37lodJuKppXT6mjS4VgqnWk/EIAC7vhJkqO+pFtiZFl2CgvYE4w==}
-    engines: {node: '>=24'}
 
   '@markuplint/rules@5.6.1':
     resolution: {integrity: sha512-j02f2eCX4zFtVS3ckff+hYpiK3rG90iC1aEFHiseLKlpsTRfgaFBjJzqsC3JLIJO4AZFGi3nDpbi5F9W6boogg==}
@@ -2895,11 +2885,6 @@ packages:
     resolution: {integrity: sha512-42tBVwLWnaQvW5zc4HbZrTuWccECCZfBi92FDuwtqxasH+JbPB3/FOKb1m222K42R4WxuxzzMsTswfzgtSu64Q==}
     engines: {node: '>=11.0.0'}
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
-    engines: {node: '>=10'}
-    hasBin: true
-
   semver@7.8.6:
     resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
@@ -3915,6 +3900,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
       - typescript
+    optional: true
 
   '@markuplint/markdown-parser@5.4.0':
     dependencies:
@@ -4060,12 +4046,6 @@ snapshots:
       - eslint
       - supports-color
     optional: true
-
-  '@markuplint/react-spec@5.6.1':
-    dependencies:
-      '@markuplint/ml-spec': 5.6.1
-    transitivePeerDependencies:
-      - supports-color
 
   '@markuplint/rules@5.6.1':
     dependencies:
@@ -4509,6 +4489,7 @@ snapshots:
       typescript: 7.0.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@typescript-eslint/scope-manager@8.71.1':
     dependencies:
@@ -4524,6 +4505,7 @@ snapshots:
   '@typescript-eslint/tsconfig-utils@8.72.1(typescript@7.0.2)':
     dependencies:
       typescript: 7.0.2
+    optional: true
 
   '@typescript-eslint/types@8.71.1':
     optional: true
@@ -4531,7 +4513,8 @@ snapshots:
   '@typescript-eslint/types@8.71.2':
     optional: true
 
-  '@typescript-eslint/types@8.72.1': {}
+  '@typescript-eslint/types@8.72.1':
+    optional: true
 
   '@typescript-eslint/typescript-estree@8.71.2(typescript@6.0.3)':
     dependencies:
@@ -4557,12 +4540,13 @@ snapshots:
       '@typescript-eslint/visitor-keys': 8.72.1
       debug: 4.4.3
       minimatch: 10.2.6
-      semver: 7.8.5
+      semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@7.0.2)
       typescript: 7.0.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
   '@typescript-eslint/visitor-keys@8.71.1':
     dependencies:
@@ -4580,6 +4564,7 @@ snapshots:
     dependencies:
       '@typescript-eslint/types': 8.72.1
       eslint-visitor-keys: 5.0.1
+    optional: true
 
   '@typescript/typescript-aix-ppc64@7.0.2':
     optional: true
@@ -6076,6 +6061,7 @@ snapshots:
   minimatch@10.2.6:
     dependencies:
       brace-expansion: 5.0.12
+    optional: true
 
   minimatch@11.0.8:
     dependencies:
@@ -6455,8 +6441,6 @@ snapshots:
 
   sax@1.6.1: {}
 
-  semver@7.8.5: {}
-
   semver@7.8.6: {}
 
   sharp@0.35.6(@types/node@22.20.7):
@@ -6615,6 +6599,7 @@ snapshots:
   ts-api-utils@2.5.0(typescript@7.0.2):
     dependencies:
       typescript: 7.0.2
+    optional: true
 
   tslib@2.8.1:
     optional: true
