@@ -25,6 +25,6 @@ Preconditions:
 
 ## Gotchas
 
-- Thumbnails are picked up from `public/projects/*.png` by path; a project whose file is missing falls back to a plain `<img>` with the raw `.png` URL. The probe's `img` then ends in `.png`, and a typo shows up as a 404 in `network.json`.
+- Thumbnails are imported from `src/assets/projects/` in `src/data/project.ts`; a missing file fails the build instead of rendering a broken image.
 - Card titles are `h2`, the same level as the section heading `Project`.
 - With more than three projects the desktop grid wraps; adjust the expected row count to `ceil(n/3)` rather than weakening the check.
