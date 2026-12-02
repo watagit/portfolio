@@ -12,7 +12,7 @@ const { posts } = Astro.props;
 
 <ul class="flex flex-col gap-6">
   {posts.map((post) => (
-    <li key={post.id}>
+    <li>
       <BlogPostItem post={post} />
     </li>
   ))}
