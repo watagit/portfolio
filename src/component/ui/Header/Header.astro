@@ -20,5 +20,8 @@ import { Image } from "astro:assets";
     />
     <p class="text-lg leading-7 text-black">what_a_pon</p>
   </a>
-  <SocialAccountIconList socialAccounts={socialAccounts} />
+  <div class="flex items-center gap-4">
+    <a class="text-black hover:underline" href="/blog">Blog</a>
+    <SocialAccountIconList socialAccounts={socialAccounts} />
+  </div>
 </header>
