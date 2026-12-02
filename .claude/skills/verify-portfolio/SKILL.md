@@ -55,7 +55,7 @@ Each call starts a fresh headless Chromium, loads the page, waits for every `<im
 - `asset` evaluates the expression in the page to get the URL the page references (for example a `<link>` href), fetches it outside the page, and writes `NAME.asset.json` with `status`, `contentType` and `bytes`. Exits 1 unless the status is 200. Use it instead of `fetch()` inside `probe` for static files.
 - `popup` clicks the link with that exact accessible name, waits for the new tab, and writes `NAME.popup.json` with the link's `href`/`target`/`rel`, whether a new tab opened, where the new tab tried to navigate, and the original tab's URL afterwards. Fails within 5 s if the link does not exist or opens no tab.
 
-Stable handles on the page (from the real ARIA tree): banner link `ロゴ画像 what_a_pon` (href `/`), links `icon for x` and `icon for github`, `heading "Wataru Ono" [level=1]`, section headings `Project`, `Experience`, `Education` (level 2), project images named `<serviceName>のサムネイル画像`. Feature recipes are in `features/`; read `features/README.md` first.
+Stable handles on the page (from the real ARIA tree): banner link `what_a_pon` (href `/`), links `X` and `GitHub`, `heading "Wataru Ono" [level=1]`, section headings `Project`, `Experience`, `Education` (level 2), item headings (level 3), project images named `<serviceName>のサムネイル画像`. Feature recipes are in `features/`; read `features/README.md` first.
 
 ## Evidence
 
@@ -80,5 +80,4 @@ Kills only the pids recorded at launch (never by process name), then deletes `.v
 
 - The global `pnpm` on this machine may fail to switch to the pinned `packageManager` version (`ENOEXEC` from a half-installed native binary). The helper falls back to `npx -y pnpm@<pinned>`; do the same if you run pnpm by hand.
 - `astro preview` keeps a lock file per project; the helper passes `--ignore-lock` so it does not collide with the user's own preview.
-- Item titles inside sections are also `h2`, so `getByRole("heading", { level: 2 })` matches both section and item headings. Scope by section text or use `probe` with `main section` selectors.
 - `<section>` elements have no accessible name, so they are not ARIA regions; the snapshot shows them as flat headings + lists under `main`.

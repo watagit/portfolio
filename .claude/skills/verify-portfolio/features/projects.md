@@ -18,13 +18,12 @@ Preconditions:
 
 - `V doctor RUN_ID` is all `ok`.
 
-- **Cards render.** Run `V drive RUN_ID snap --name projects-desktop`. Under `heading "Project" [level=2]` the ARIA snapshot has a `list` with three `listitem`s, each with `img "<name>のサムネイル画像"`, `heading "<name>" [level=2]` and a `paragraph`; `network.json` has empty `failed`.
-- **Thumbnails optimized and decoded.** Run `V drive RUN_ID probe --name projects-thumbnails --js '[...document.querySelectorAll("main section:first-of-type li")].map(li=>({title:li.querySelector("h2")?.textContent,img:li.querySelector("img")?.currentSrc.replace(location.origin,""),naturalWidth:li.querySelector("img")?.naturalWidth,alt:li.querySelector("img")?.alt}))'`. Every entry has `img` matching `/_astro/<file>.*.webp`, `naturalWidth` `500`, and `alt` equal to `title + "のサムネイル画像"`.
+- **Cards render.** Run `V drive RUN_ID snap --name projects-desktop`. Under `heading "Project" [level=2]` the ARIA snapshot has a `list` with three `listitem`s, each with `img "<name>のサムネイル画像"`, `heading "<name>" [level=3]` and a `paragraph`; `network.json` has empty `failed`.
+- **Thumbnails optimized and decoded.** Run `V drive RUN_ID probe --name projects-thumbnails --js '[...document.querySelectorAll("main section:first-of-type li")].map(li=>({title:li.querySelector("h3")?.textContent,img:li.querySelector("img")?.currentSrc.replace(location.origin,""),naturalWidth:li.querySelector("img")?.naturalWidth,alt:li.querySelector("img")?.alt}))'`. Every entry has `img` matching `/_astro/<file>.*.webp`, `naturalWidth` `500`, and `alt` equal to `title + "のサムネイル画像"`.
 - **Desktop grid.** Run `V drive RUN_ID probe --name projects-layout-desktop --js 'new Set([...document.querySelectorAll("main section:first-of-type li")].map(li=>Math.round(li.getBoundingClientRect().top))).size'`. Result is `1` (all cards on one row).
 - **Mobile stack.** Run the same probe with `--name projects-layout-mobile --viewport 375x667`. Result is `3`. Capture `V drive RUN_ID snap --name projects-mobile --viewport 375x667`.
 
 ## Gotchas
 
-- Thumbnails are picked up from `public/projects/*.png` by path; a project whose file is missing falls back to a plain `<img>` with the raw `.png` URL. The probe's `img` then ends in `.png`, and a typo shows up as a 404 in `network.json`.
-- Card titles are `h2`, the same level as the section heading `Project`.
+- Thumbnails are imported from `src/assets/projects/` in `src/data/project.ts`; a missing file fails the build instead of rendering a broken image.
 - With more than three projects the desktop grid wraps; adjust the expected row count to `ceil(n/3)` rather than weakening the check.

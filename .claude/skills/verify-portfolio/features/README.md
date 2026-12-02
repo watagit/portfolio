@@ -12,7 +12,7 @@ This directory is the maintained source for verifying the user-facing behavior o
 ## Driving conventions
 
 - Every recipe uses `verify.sh drive RUN_ID <snap|probe|popup> ...`; `V` below means `.claude/skills/verify-portfolio/scripts/verify.sh`.
-- Prefer accessible names (`icon for github`, `ロゴ画像 what_a_pon`, `<serviceName>のサムネイル画像`) over CSS selectors. Use CSS only inside `probe` for facts the ARIA tree does not expose.
+- Prefer accessible names (`GitHub`, `what_a_pon`, `<serviceName>のサムネイル画像`) over CSS selectors. Use CSS only inside `probe` for facts the ARIA tree does not expose.
 - Default viewport is desktop `1280x800`; mobile is `375x667`. The layout breakpoint is 640 px.
 - External requests are always blocked. Prove external links by the recorded navigation target.
 

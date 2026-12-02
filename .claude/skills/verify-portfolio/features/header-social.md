@@ -5,8 +5,8 @@ The header shows the avatar and handle `what_a_pon` as a link back to the top pa
 ## Sub-features
 
 - `header-home` the avatar + `what_a_pon` link points to `/` and the avatar image loads.
-- `header-x` the `icon for x` link opens `https://twitter.com/what_a_pon` in a new tab.
-- `header-github` the `icon for github` link opens `https://github.com/watagit` in a new tab.
+- `header-x` the `X` link opens `https://twitter.com/what_a_pon` in a new tab.
+- `header-github` the `GitHub` link opens `https://github.com/watagit` in a new tab.
 - `header-noopener` both social links carry `rel="noopener noreferrer"` and leave the original tab on the portfolio.
 
 ## How to get to it (user POV)
@@ -21,15 +21,15 @@ Preconditions:
 
 - `V doctor RUN_ID` is all `ok`.
 
-- **Header renders.** Run `V drive RUN_ID snap --name header-social-desktop`. `header-social-desktop.aria.yml` has a `banner` containing `link "ロゴ画像 what_a_pon"` with `/url: /`, and links `icon for x` and `icon for github`; `network.json` has empty `failed`.
-- **Avatar decoded.** Run `V drive RUN_ID probe --name header-home-avatar --js 'const i=document.querySelector("header img");({src:i.currentSrc.replace(location.origin,""),naturalWidth:i.naturalWidth,alt:i.alt})'`. `src` starts with `/_astro/avatar` and ends `.webp`, `naturalWidth` is `100`, `alt` is `ロゴ画像`.
+- **Header renders.** Run `V drive RUN_ID snap --name header-social-desktop`. `header-social-desktop.aria.yml` has a `banner` containing `link "what_a_pon"` with `/url: /`, and links `X` and `GitHub`; `network.json` has empty `failed`.
+- **Avatar decoded.** Run `V drive RUN_ID probe --name header-home-avatar --js 'const i=document.querySelector("header img");({src:i.currentSrc.replace(location.origin,""),naturalWidth:i.naturalWidth,alt:i.alt})'`. `src` starts with `/_astro/avatar` and ends `.webp`, `naturalWidth` is `100`, `alt` is empty (the visible `what_a_pon` text names the link).
 - **Home link.** Run `V drive RUN_ID probe --name header-home-href --js 'document.querySelector("header a").getAttribute("href")'`. Result is `"/"`.
-- **X opens in new tab.** Run `V drive RUN_ID popup --name header-x --link "icon for x"`. `openedInNewTab` is `true`, `newTabNavigatedTo` is `https://twitter.com/what_a_pon`, `originalTabUrl` is the run's `URL/`, `attributes.rel` is `noopener noreferrer`.
-- **GitHub opens in new tab.** Run `V drive RUN_ID popup --name header-github --link "icon for github"`. Same checks with `https://github.com/watagit`.
+- **X opens in new tab.** Run `V drive RUN_ID popup --name header-x --link "X"`. `openedInNewTab` is `true`, `newTabNavigatedTo` is `https://twitter.com/what_a_pon`, `originalTabUrl` is the run's `URL/`, `attributes.rel` is `noopener noreferrer`.
+- **GitHub opens in new tab.** Run `V drive RUN_ID popup --name header-github --link "GitHub"`. Same checks with `https://github.com/watagit`.
 - **Mobile header.** Run `V drive RUN_ID snap --name header-social-mobile --viewport 375x667`. The PNG shows avatar, handle and both icons on one row.
 
 ## Gotchas
 
-- The icons are `<img>` SVGs from `/sns/`; the link's accessible name comes from the image `alt` (`icon for x`, `icon for github`), so changing the alt changes the handle.
+- The icons are `<img>` SVGs from `/sns/`; the link's accessible name comes from the image `alt` (`X`, `GitHub`), so changing the alt changes the handle.
 - External requests are blocked, so the new tab ends on `chrome-error://`; the proof is `newTabNavigatedTo`, not the new tab's final URL.
 - `popup` fails after 5 s if the link name does not match exactly or no new tab opens; that is a real failure (for example a missing `target="_blank"`), not a flake.
