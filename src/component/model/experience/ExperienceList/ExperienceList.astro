@@ -12,7 +12,7 @@ const { experiences } = Astro.props;
 
 <ul class="flex flex-col gap-4">
   {experiences.map((experience) => (
-    <li key={experience.id}>
+    <li>
       <ExperienceItem experience={experience} />
     </li>
   ))}
