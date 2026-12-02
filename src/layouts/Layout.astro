@@ -5,13 +5,17 @@ import "~/style/global.css";
 interface Props {
   title?: string;
   description?: string;
+  ogImagePath?: string;
 }
 
-const { title = "Wataru Ono", description = "Wataru Ono's portfolio page" } =
-  Astro.props;
+const {
+  title = "Wataru Ono",
+  description = "Wataru Ono's portfolio page",
+  ogImagePath = "/og.png",
+} = Astro.props;
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
-const ogImageUrl = new URL("/og.png", Astro.site);
+const ogImageUrl = new URL(ogImagePath, Astro.site);
 ---
 
 <!doctype html>
