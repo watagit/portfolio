@@ -10,13 +10,14 @@
     "lint": "run-s -c 'lint:*'",
     "lint:biome": "biome check .",
     "lint:markup": "markuplint **/*.astro",
-    "lint:tsc": "tsc",
+    "lint:tsc": "astro sync && tsc",
     "format": "biome format --write .",
     "test:visual": "playwright test",
     "test:visual:ui": "playwright test --ui",
     "argos": "argos"
   },
   "dependencies": {
+    "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@types/node": "22.20.7",
     "astro": "7.4.13",

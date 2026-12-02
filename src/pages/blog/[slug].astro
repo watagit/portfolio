@@ -1,0 +1,42 @@
+---
+import FormattedDate from "~/component/ui/FormattedDate/FormattedDate.astro";
+import { getPublishedPosts } from "~/data/blogPost";
+import type { BlogPost } from "~/domain/blogPost";
+import Layout from "~/layouts/Layout.astro";
+import { render } from "astro:content";
+
+export const getStaticPaths = async () => {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+};
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<Layout
+  title={`${post.data.title} | Wataru Ono`}
+  description={post.data.description}
+>
+  <article class="my-14 flex flex-col gap-8">
+    <div class="flex flex-col gap-2">
+      <h1>{post.data.title}</h1>
+      <p class="text-xs leading-5">
+        <FormattedDate date={post.data.publishedAt} />
+        {post.data.updatedAt && (
+          <span>
+            (Updated <FormattedDate date={post.data.updatedAt} />)
+          </span>
+        )}
+      </p>
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="text-black hover:underline" href="/blog">← Blog</a>
+  </article>
+</Layout>
