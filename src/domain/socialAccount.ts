@@ -1,8 +1,12 @@
 export type SocialAccount = {
-  id: string;
   accountType: AccountType;
   url: string;
   size: number;
 };
 
 type AccountType = "x" | "github";
+
+export const accountTypeLabel: Record<AccountType, string> = {
+  x: "X",
+  github: "GitHub",
+};

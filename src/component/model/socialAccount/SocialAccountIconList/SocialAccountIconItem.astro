@@ -1,5 +1,5 @@
 ---
-import type { SocialAccount } from "~/domain/socialAccount";
+import { accountTypeLabel, type SocialAccount } from "~/domain/socialAccount";
 
 interface Props {
   socialAccount: SocialAccount;
@@ -11,7 +11,7 @@ const { socialAccount } = Astro.props;
 <a href={socialAccount.url} target="_blank" rel="noopener noreferrer">
   <img
     src={`/sns/${socialAccount.accountType}.svg`}
-    alt={`icon for ${socialAccount.accountType}`}
+    alt={accountTypeLabel[socialAccount.accountType]}
     width={socialAccount.size}
     height={socialAccount.size}
   />
