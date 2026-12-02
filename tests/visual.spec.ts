@@ -6,12 +6,7 @@ import { test } from "@playwright/test";
  * Screenshots are captured and compared using Argos CI
  */
 
-const pages = [
-  { name: "Home", path: "/" },
-  // Add more pages here as needed
-  // { name: "About", path: "/about" },
-  // { name: "Projects", path: "/projects" },
-];
+const pages = [{ name: "Home", path: "/" }];
 
 const viewports = [
   { name: "Desktop", width: 1920, height: 1080 },
