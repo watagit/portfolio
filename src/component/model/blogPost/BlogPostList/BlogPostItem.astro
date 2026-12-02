@@ -1,0 +1,22 @@
+---
+import FormattedDate from "~/component/ui/FormattedDate/FormattedDate.astro";
+import type { BlogPost } from "~/domain/blogPost";
+
+interface Props {
+  post: BlogPost;
+}
+
+const { post } = Astro.props;
+---
+
+<div class="flex flex-col gap-2">
+  <div>
+    <h2>
+      <a class="hover:underline" href={`/blog/${post.id}`}>{post.data.title}</a>
+    </h2>
+    <p class="text-xs leading-5">
+      <FormattedDate date={post.data.publishedAt} />
+    </p>
+  </div>
+  <p class="leading-6">{post.data.description}</p>
+</div>

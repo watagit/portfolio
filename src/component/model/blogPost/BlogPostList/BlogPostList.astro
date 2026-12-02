@@ -1,0 +1,19 @@
+---
+import BlogPostItem from "./BlogPostItem.astro";
+
+import type { BlogPost } from "~/domain/blogPost";
+
+interface Props {
+  posts: Array<BlogPost>;
+}
+
+const { posts } = Astro.props;
+---
+
+<ul class="flex flex-col gap-6">
+  {posts.map((post) => (
+    <li key={post.id}>
+      <BlogPostItem post={post} />
+    </li>
+  ))}
+</ul>
