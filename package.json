@@ -10,7 +10,7 @@
     "lint": "run-s -c 'lint:*'",
     "lint:biome": "biome check .",
     "lint:markup": "markuplint **/*.astro",
-    "lint:tsc": "tsc",
+    "lint:tsc": "astro sync && tsc",
     "format": "biome format --write .",
     "test:visual": "playwright test",
     "test:visual:ui": "playwright test --ui",
