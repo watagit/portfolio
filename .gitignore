@@ -46,3 +46,6 @@ next-env.d.ts
 /screenshots/
 
 .yarn
+
+# verify-portfolio skill runs
+/.verify/
