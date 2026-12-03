@@ -202,8 +202,8 @@ importers:
         version: 4.3.5
     devDependencies:
       '@argos-ci/cli':
-        specifier: ^6.16.0
-        version: 6.16.0(@types/node@22.20.7)
+        specifier: ^6.16.1
+        version: 6.16.2(@types/node@22.20.7)
       '@argos-ci/playwright':
         specifier: ^7.10.4
         version: 7.10.5(@types/node@22.20.7)
@@ -228,10 +228,6 @@ importers:
 
 packages:
 
-  '@argos-ci/api-client@0.36.0':
-    resolution: {integrity: sha512-DP2C0SVHloA1EUkiiIBDjEkYGyr/yIXWMVEm8PgxPTo49tXkeYPTvPePPvzjlcR06NHgbGBNgxuIRqKh0EJ0Xw==}
-    engines: {node: '>=22.0.0'}
-
   '@argos-ci/api-client@0.38.0':
     resolution: {integrity: sha512-7bRT3SpCQFMbcPSMxquOPj+tVvMGLoPcFAd2ZO/EEHY3FvJ2OIswvyhW+lRm1kzCoqNgDtPvL1M+uXAL9U+sgw==}
     engines: {node: '>=22.0.0'}
@@ -240,14 +236,10 @@ packages:
     resolution: {integrity: sha512-duIrTsl7FM3tQsh8IqSkfr5+DBXoODOHC8l4sv7s1Vp1BgjfNcF1xI6meDap6avZpG2oUCiJAb10rZCqUWlKsQ==}
     engines: {node: '>=22.0.0'}
 
-  '@argos-ci/cli@6.16.0':
-    resolution: {integrity: sha512-vRagcBPm3ga4W16j3eXEzqGhERDOF/rkwN/sK531iX6b5WNqwVXYg6abqcEn2AC6pq6iHuubodb/rsRIDaX9Zg==}
+  '@argos-ci/cli@6.16.2':
+    resolution: {integrity: sha512-8dYVpCErkNeUdd8EILDo61dh0/eq9ULAL9Y7qHR7rZYYVJ0AL9/kJYv20dSIiuDctLBwPoSOd6oDk/htHPQ+7A==}
     engines: {node: '>=22.0.0'}
     hasBin: true
-
-  '@argos-ci/core@6.10.0':
-    resolution: {integrity: sha512-9UcRyvkJ45PanyzeEhCUgLySb2x+KqRSMAr+zX/WbAUEN7fLIO6uYHhgaARD7hVK4mAExxu5zueffPq73d3/ng==}
-    engines: {node: '>=22.0.0'}
 
   '@argos-ci/core@6.11.0':
     resolution: {integrity: sha512-lGcIzxmksjWZvCSYtiwCQblvNL85j/ujT4jVC8CAtVagMwFzkzI+50IJC6LhfuzBsEHapHL4+CTKLW3w5BExuA==}
@@ -2664,14 +2656,6 @@ packages:
 
 snapshots:
 
-  '@argos-ci/api-client@0.36.0':
-    dependencies:
-      debug: 4.4.3
-      openapi-fetch: 0.17.0
-      p-retry: 8.0.1
-    transitivePeerDependencies:
-      - supports-color
-
   '@argos-ci/api-client@0.38.0':
     dependencies:
       debug: 4.4.3
@@ -2682,29 +2666,14 @@ snapshots:
 
   '@argos-ci/browser@6.6.1': {}
 
-  '@argos-ci/cli@6.16.0(@types/node@22.20.7)':
+  '@argos-ci/cli@6.16.2(@types/node@22.20.7)':
     dependencies:
-      '@argos-ci/api-client': 0.36.0
-      '@argos-ci/core': 6.10.0(@types/node@22.20.7)
+      '@argos-ci/api-client': 0.38.0
+      '@argos-ci/core': 6.11.0(@types/node@22.20.7)
       '@vercel/detect-agent': 1.2.7
       commander: 15.1.0
       open: 11.0.4
       ora: 9.4.1
-    transitivePeerDependencies:
-      - '@types/node'
-      - supports-color
-
-  '@argos-ci/core@6.10.0(@types/node@22.20.7)':
-    dependencies:
-      '@argos-ci/api-client': 0.36.0
-      '@argos-ci/util': 4.4.0
-      convict: 6.2.5
-      debug: 4.4.3
-      fast-glob: 3.3.3
-      mime-types: 3.0.2
-      p-retry: 8.0.1
-      sharp: 0.35.6(@types/node@22.20.7)
-      tmp: 0.2.7
     transitivePeerDependencies:
       - '@types/node'
       - supports-color
