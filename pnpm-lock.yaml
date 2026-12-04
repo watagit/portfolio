@@ -202,7 +202,7 @@ importers:
         version: 4.3.5
     devDependencies:
       '@argos-ci/cli':
-        specifier: ^6.16.1
+        specifier: ^6.16.2
         version: 6.16.2(@types/node@22.20.7)
       '@argos-ci/playwright':
         specifier: ^7.10.5
