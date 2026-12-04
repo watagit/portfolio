@@ -31,10 +31,8 @@ const fontsPromise = loadFonts();
 
 export const renderOgImage = async ({
   title,
-  publishedAt,
 }: {
   title: string;
-  publishedAt: Date;
 }): Promise<Buffer> => {
   const fonts = await fontsPromise;
   const svg = await satori(
@@ -72,18 +70,11 @@ export const renderOgImage = async ({
             props: {
               style: {
                 display: "flex",
-                justifyContent: "space-between",
                 paddingTop: 24,
                 borderTop: "2px solid #d9d9d9",
                 fontSize: 28,
               },
-              children: [
-                { type: "div", props: { children: "Wataru Ono" } },
-                {
-                  type: "div",
-                  props: { children: publishedAt.toISOString().slice(0, 10) },
-                },
-              ],
+              children: "Wataru Ono",
             },
           },
         ],
