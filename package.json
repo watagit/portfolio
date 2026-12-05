@@ -26,7 +26,7 @@
     "tailwindcss": "4.3.5"
   },
   "devDependencies": {
-    "@argos-ci/cli": "^6.16.2",
+    "@argos-ci/cli": "^7.0.1",
     "@argos-ci/playwright": "^7.10.5",
     "@biomejs/biome": "2.6.9",
     "@playwright/test": "^1.65.2",
