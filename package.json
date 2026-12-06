@@ -28,7 +28,7 @@
   "devDependencies": {
     "@argos-ci/cli": "^6.16.2",
     "@argos-ci/playwright": "^7.10.5",
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@playwright/test": "^1.65.2",
     "@types/node": "22.20.7",
     "markuplint": "5.8.0",
