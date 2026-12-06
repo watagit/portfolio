@@ -1,5 +1,5 @@
 ---
-title: Museで引っ越しをした話
+title: 物件探しを Muse に任せるためにやったこと
 description: 物件を探す作業を Muse で効率化したので、具体的に何をしたか書き残します。
 publishedAt: 2026-12-08
 ---
