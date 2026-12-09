@@ -1,12 +1,28 @@
 ---
 interface Props {
   title: string;
+  /** 見出しに添える和名 (装飾)。例: 作品 */
+  kanji: string;
+  /** 漢数字の通し番号 (装飾)。例: 一 */
+  numeral: string;
 }
 
-const { title } = Astro.props;
+const { title, kanji, numeral } = Astro.props;
 ---
 
-<section class="flex flex-col gap-6">
-  <h2>{title}</h2>
-  <slot />
+<section class="grid gap-8 pt-28 sm:grid-cols-[4rem_1fr] sm:gap-12">
+  <div
+    class="flex items-baseline gap-4 sm:sticky sm:top-12 sm:flex-col sm:items-center sm:self-start sm:gap-5"
+    aria-hidden="true"
+  >
+    <span class="text-xs text-shu">{numeral}</span>
+    <span class="text-2xl tracking-[0.4em] sm:tategaki sm:text-3xl">{kanji}</span>
+  </div>
+  <div class="flex flex-col gap-10">
+    <div class="flex items-center gap-6">
+      <h2 class="text-xs font-normal tracking-[0.5em] text-usuzumi uppercase">{title}</h2>
+      <span class="h-px flex-1 bg-hai"></span>
+    </div>
+    <slot />
+  </div>
 </section>

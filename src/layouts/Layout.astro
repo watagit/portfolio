@@ -1,5 +1,8 @@
 ---
+import Footer from "~/component/ui/Footer/Footer.astro";
 import Header from "~/component/ui/Header/Header.astro";
+import "@fontsource/noto-serif-jp/400.css";
+import "@fontsource/noto-serif-jp/600.css";
 import "~/style/global.css";
 
 interface Props {
@@ -24,6 +27,7 @@ const ogImageUrl = new URL(ogImagePath, Astro.site);
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f3efe6" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico" />
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
@@ -37,10 +41,11 @@ const ogImageUrl = new URL(ogImagePath, Astro.site);
     <meta name="twitter:card" content="summary_large_image" />
     <title>{title}</title>
   </head>
-  <body>
+  <body class="flex flex-col">
     <Header />
-    <main class="mx-auto w-11/12 sm:w-2/3">
+    <main class="mx-auto w-full max-w-4xl flex-1 px-6 sm:px-10">
       <slot />
     </main>
+    <Footer />
   </body>
 </html>

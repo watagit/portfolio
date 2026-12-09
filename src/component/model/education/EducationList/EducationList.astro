@@ -10,9 +10,9 @@ interface Props {
 const { educations } = Astro.props;
 ---
 
-<ul class="flex flex-col gap-4">
+<ul class="flex flex-col">
   {educations.map((education) => (
-    <li>
+    <li class="group/item">
       <EducationItem education={education} />
     </li>
   ))}

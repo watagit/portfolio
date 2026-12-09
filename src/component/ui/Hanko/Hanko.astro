@@ -1,0 +1,30 @@
+---
+/** 落款印のような朱色の角印。装飾用。 */
+interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<svg
+  class={className}
+  viewBox="0 0 64 64"
+  aria-hidden="true"
+  focusable="false"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <defs>
+    <filter id="hanko-rough" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" result="noise"></feTurbulence>
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.35" result="mask"></feColorMatrix>
+      <feComposite in="SourceGraphic" in2="mask" operator="in" result="speckled"></feComposite>
+      <feDisplacementMap in="speckled" in2="noise" scale="1.6"></feDisplacementMap>
+    </filter>
+  </defs>
+  <g filter="url(#hanko-rough)" fill="currentColor">
+    <path d="M6 6h52v52H6z M10 10v44h44V10z" fill-rule="evenodd"></path>
+    <text x="32" y="29" text-anchor="middle" font-size="17" font-family="serif" font-weight="600" letter-spacing="1">WA</text>
+    <text x="32" y="48" text-anchor="middle" font-size="17" font-family="serif" font-weight="600" letter-spacing="1">ON</text>
+  </g>
+</svg>

@@ -23,10 +23,10 @@ const { Content } = await render(post);
   description={post.data.description}
   ogImagePath={`/blog/${post.id}/og.png`}
 >
-  <article class="my-14 flex flex-col gap-8">
-    <div class="flex flex-col gap-2">
-      <h1>{post.data.title}</h1>
-      <p class="text-xs leading-5">
+  <article class="mx-auto flex max-w-2xl flex-col gap-14 pt-16 sm:pt-24">
+    <header class="sumi-in flex flex-col gap-6 border-b border-hai pb-10">
+      <p class="flex items-center gap-4 text-xs tracking-[0.3em] text-usuzumi tabular-nums">
+        <span class="h-px w-8 bg-shu"></span>
         <FormattedDate date={post.data.publishedAt} />
         {post.data.updatedAt && (
           <span>
@@ -34,10 +34,15 @@ const { Content } = await render(post);
           </span>
         )}
       </p>
-    </div>
-    <div class="prose">
+      <h1 class="text-2xl leading-[1.6] font-semibold tracking-wider sm:text-3xl sm:leading-[1.6]">
+        {post.data.title}
+      </h1>
+    </header>
+    <div class="prose prose-zen sumi-in max-w-none tracking-wide [&_pre]:rounded-none" style="--delay: 0.2s">
       <Content />
     </div>
-    <a class="text-black hover:underline" href="/blog">← Blog</a>
+    <a class="ink-link w-fit text-sm tracking-[0.25em] text-usuzumi hover:text-shu" href="/blog"
+      >← Blog</a
+    >
   </article>
 </Layout>

@@ -1,28 +1,148 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/*
+ * 侘び寂び (wabi-sabi) palette
+ * 生成りの和紙、墨の濃淡、ひとさじの朱。
+ */
 @theme {
-  --color-black: #333333;
-  --color-gray: #d9d9d9;
+  --color-washi: #f3efe6;
+  --color-washi-deep: #e9e3d6;
+  --color-sumi: #2a2723;
+  --color-usuzumi: #675f55;
+  --color-hai: #cdc4b4;
+  --color-shu: #a3412a;
+  --color-koke: #5b6a4c;
+
+  --font-serif:
+    "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
+
+  --animate-sumi-in: sumi-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-enso-draw: enso-draw 2.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
+
+  @keyframes sumi-in {
+    from {
+      opacity: 0;
+      filter: blur(6px);
+      transform: translateY(0.75rem);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes enso-draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
 }
 
 @layer base {
+  html {
+    @apply bg-washi font-serif text-sumi antialiased;
+    font-feature-settings: "palt";
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-dvh;
+    /* 和紙の繊維を思わせるごく淡いノイズ */
+    background-image:
+      radial-gradient(
+        ellipse at 15% 0%,
+        rgb(255 255 255 / 0.55),
+        transparent 55%
+      ),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.32 0 0 0 0 0.27 0 0 0 0 0.2 0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection {
+    @apply bg-shu text-washi;
+  }
+
+  :focus-visible {
+    @apply outline-1 outline-offset-4 outline-shu;
+  }
+
   p {
-    @apply text-black;
+    @apply text-sumi;
   }
 
   h1,
   h2,
   h3 {
-    @apply text-black;
+    @apply font-semibold text-sumi;
   }
 
   h1 {
-    @apply text-3xl font-bold;
+    @apply text-3xl tracking-wider;
   }
 
   h2,
   h3 {
-    @apply text-2xl font-bold;
+    @apply text-xl tracking-wide;
+  }
+}
+
+@layer components {
+  /* 墨のにじみのように、ゆっくり現れる */
+  .sumi-in {
+    @apply animate-sumi-in;
+    animation-delay: var(--delay, 0s);
+  }
+
+  /* 下線がすっと引かれるリンク */
+  .ink-link {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+      color 0.4s ease;
+  }
+
+  .ink-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .prose-zen {
+    --tw-prose-body: var(--color-sumi);
+    --tw-prose-headings: var(--color-sumi);
+    --tw-prose-lead: var(--color-usuzumi);
+    --tw-prose-links: var(--color-shu);
+    --tw-prose-bold: var(--color-sumi);
+    --tw-prose-counters: var(--color-usuzumi);
+    --tw-prose-bullets: var(--color-hai);
+    --tw-prose-hr: var(--color-hai);
+    --tw-prose-quotes: var(--color-usuzumi);
+    --tw-prose-quote-borders: var(--color-shu);
+    --tw-prose-captions: var(--color-usuzumi);
+    --tw-prose-code: var(--color-sumi);
+    --tw-prose-pre-code: var(--color-washi);
+    --tw-prose-pre-bg: var(--color-sumi);
+    --tw-prose-th-borders: var(--color-hai);
+    --tw-prose-td-borders: var(--color-hai);
+    line-height: 2;
+  }
+}
+
+@utility tategaki {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
   }
 }

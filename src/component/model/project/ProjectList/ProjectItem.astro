@@ -5,25 +5,30 @@ import type { Project } from "~/domain/project";
 
 interface Props {
   project: Project;
+  index: number;
 }
 
-const { project } = Astro.props;
+const { project, index } = Astro.props;
+const number = String(index + 1).padStart(2, "0");
 ---
 
-<div class="border-gray rounded-lg border sm:h-full">
-  <Image
-    class="w-full rounded-t-lg"
-    src={project.thumbnail}
-    width={500}
-    height={500}
-    alt={`${project.serviceName}のサムネイル画像`}
-    format="webp"
-    quality={85}
-    loading="eager"
-  />
-  <div class="flex flex-col gap-3 p-4">
-    <h3 class="sm:text-base sm:leading-5">{project.serviceName}</h3>
-    <p class="leading-6 text-black sm:text-xs sm:leading-5">
+<div class="group flex flex-col gap-5">
+  <div class="overflow-hidden border border-hai bg-washi-deep p-2">
+    <Image
+      class="aspect-square w-full object-cover grayscale-[65%] sepia-[25%] transition duration-1000 ease-out group-hover:scale-[1.03] group-hover:grayscale-0 group-hover:sepia-0"
+      src={project.thumbnail}
+      width={500}
+      height={500}
+      alt={`${project.serviceName}のサムネイル画像`}
+      format="webp"
+      quality={85}
+      loading="eager"
+    />
+  </div>
+  <div class="flex flex-col gap-3">
+    <span class="text-xs tracking-[0.3em] text-shu tabular-nums" aria-hidden="true">{number}</span>
+    <h3 class="text-base leading-7 tracking-wider">{project.serviceName}</h3>
+    <p class="text-sm leading-[1.9] tracking-wide text-usuzumi">
       {project.description}
     </p>
   </div>

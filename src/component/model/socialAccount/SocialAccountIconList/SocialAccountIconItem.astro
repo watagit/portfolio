@@ -8,7 +8,12 @@ interface Props {
 const { socialAccount } = Astro.props;
 ---
 
-<a href={socialAccount.url} target="_blank" rel="noopener noreferrer">
+<a
+  class="block opacity-55 transition-opacity duration-500 hover:opacity-100"
+  href={socialAccount.url}
+  target="_blank"
+  rel="noopener noreferrer"
+>
   <img
     src={`/sns/${socialAccount.accountType}.svg`}
     alt={accountTypeLabel[socialAccount.accountType]}

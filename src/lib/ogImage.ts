@@ -9,19 +9,19 @@ const loadFonts = async () => {
   const dir = join(
     dirname(
       createRequire(import.meta.url).resolve(
-        "@fontsource/noto-sans-jp/package.json",
+        "@fontsource/noto-serif-jp/package.json",
       ),
     ),
     "files",
   );
   const files = (await readdir(dir)).filter((file) =>
-    file.endsWith("-700-normal.woff"),
+    file.endsWith("-600-normal.woff"),
   );
   return Promise.all(
     files.map(async (file) => ({
       name: file,
       data: await readFile(join(dir, file)),
-      weight: 700 as const,
+      weight: 600 as const,
       style: "normal" as const,
     })),
   );
@@ -47,8 +47,8 @@ export const renderOgImage = async ({
           justifyContent: "space-between",
           boxSizing: "border-box",
           padding: 80,
-          backgroundColor: "#fff",
-          color: "#333",
+          backgroundColor: "#f3efe6",
+          color: "#2a2723",
           // サブセットごとに同じ name を付けると豆腐になるため、別名で登録して全部を並べる
           fontFamily: fonts.map((font) => font.name).join(", "),
         },
@@ -70,11 +70,41 @@ export const renderOgImage = async ({
             props: {
               style: {
                 display: "flex",
-                paddingTop: 24,
-                borderTop: "2px solid #d9d9d9",
+                alignItems: "center",
+                justifyContent: "space-between",
+                paddingTop: 28,
+                borderTop: "1px solid #cdc4b4",
                 fontSize: 28,
+                letterSpacing: 6,
               },
-              children: "Wataru Ono",
+              children: [
+                { type: "div", props: { children: "Wataru Ono" } },
+                {
+                  // 落款印
+                  type: "div",
+                  props: {
+                    style: {
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      width: 64,
+                      height: 64,
+                      border: "4px solid #a3412a",
+                      color: "#a3412a",
+                      fontSize: 20,
+                      letterSpacing: 1,
+                      lineHeight: 1,
+                      textAlign: "center",
+                      transform: "rotate(-3deg)",
+                    },
+                    children: [
+                      { type: "div", props: { children: "WA" } },
+                      { type: "div", props: { children: "ON" } },
+                    ],
+                  },
+                },
+              ],
             },
           },
         ],
