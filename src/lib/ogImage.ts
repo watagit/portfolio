@@ -9,19 +9,19 @@ const loadFonts = async () => {
   const dir = join(
     dirname(
       createRequire(import.meta.url).resolve(
-        "@fontsource/noto-serif-jp/package.json",
+        "@fontsource/zen-kaku-gothic-new/package.json",
       ),
     ),
     "files",
   );
   const files = (await readdir(dir)).filter((file) =>
-    file.endsWith("-600-normal.woff"),
+    file.endsWith("-700-normal.woff"),
   );
   return Promise.all(
     files.map(async (file) => ({
       name: file,
       data: await readFile(join(dir, file)),
-      weight: 600 as const,
+      weight: 700 as const,
       style: "normal" as const,
     })),
   );
