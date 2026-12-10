@@ -14,11 +14,9 @@
   --color-shu: #a3412a;
   --color-koke: #5b6a4c;
 
-  /* 本文: 筆の名残がある和文ゴシック。見出しの飾りだけ明朝。 */
+  /* 筆の名残がある和文ゴシックで全体を統一する */
   --font-sans:
     "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", "YuGothic", sans-serif;
-  --font-serif:
-    "Noto Serif JP", "Hiragino Mincho ProN", "Yu Mincho", "YuMincho", serif;
 
   --animate-sumi-in: sumi-in 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-enso-draw: enso-draw 2.8s cubic-bezier(0.65, 0, 0.35, 1) 0.2s both;
