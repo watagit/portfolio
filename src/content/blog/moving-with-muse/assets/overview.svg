@@ -7,13 +7,13 @@
 
   <rect width="720" height="460" rx="16" fill="#fafafa"/>
 
+  <g transform="translate(94 0)">
   <rect x="260" y="28" width="200" height="44" rx="22" fill="#fff" stroke="#e5e5e5"/>
   <text x="360" y="55" font-size="14" font-weight="600" fill="#262626" text-anchor="middle">不動産サイト</text>
 
   <g fill="none" stroke="#a3a3a3" stroke-width="1.5" marker-end="url(#arrow)">
     <path d="M360 72 L360 124"/>
     <path d="M230 160 L144 160"/>
-    <path d="M540 160 L494 160"/>
     <path d="M360 192 L360 242"/>
     <path d="M360 298 L360 342" stroke-dasharray="4 4"/>
   </g>
@@ -21,10 +21,6 @@
   <rect x="12" y="132" width="128" height="56" rx="12" fill="#fff" stroke="#e5e5e5"/>
   <text x="76" y="157" font-size="14" font-weight="600" fill="#262626" text-anchor="middle">家族 Slack</text>
   <text x="76" y="176" font-size="11" fill="#737373" text-anchor="middle">物件の投稿</text>
-
-  <rect x="540" y="132" width="160" height="56" rx="12" fill="#fff" stroke="#e5e5e5"/>
-  <text x="620" y="157" font-size="14" font-weight="600" fill="#262626" text-anchor="middle">Gmail</text>
-  <text x="620" y="176" font-size="11" fill="#737373" text-anchor="middle">不動産屋からのメール</text>
 
   <rect x="230" y="128" width="260" height="64" rx="14" fill="#171717"/>
   <text x="360" y="166" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">Muse</text>
@@ -39,7 +35,7 @@
   <g font-size="11" fill="#737373" text-anchor="middle">
     <text x="400" y="102">毎朝巡回</text>
     <text x="187" y="150">朝夕に確認</text>
-    <text x="517" y="150">転送</text>
     <text x="410" y="222">MCP で更新</text>
+  </g>
   </g>
 </svg>
