@@ -198,8 +198,8 @@ importers:
         specifier: 7.5.2
         version: 7.5.2(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
       satori:
-        specifier: 0.66.1
-        version: 0.66.1
+        specifier: 0.67.0
+        version: 0.67.0
       sharp:
         specifier: 0.35.6
         version: 0.35.6(@types/node@22.20.8)
@@ -2353,8 +2353,8 @@ packages:
   run-parallel@1.2.0:
     resolution: {integrity: sha512-5l4VyZR86LZ/lDxZTR6jqL8AFE2S0IFLMP26AbjsLVADxHdhB/c0GUsH+y39UfCi3dzz8OlQuPmnaJOMoDHQBA==}
 
-  satori@0.66.1:
-    resolution: {integrity: sha512-A5xkc8bi2JPSqWZHTHflSotJWJeTSD4lwri0w+3sNrq1d6iHprNyxQOd/gyG/zjZC/hxmASctOrYRoMFb4hF5g==}
+  satori@0.67.0:
+    resolution: {integrity: sha512-Yf+HnHgxbBdqpGPYoNNTfMGRX+ql4yGWHH04JB+aRZXRLdIq1pAzp08RrTiR0jthAvBjWSt+e2S8xfeXo05HAw==}
     engines: {node: '>=16'}
 
   satteri@0.11.7:
@@ -4679,7 +4679,7 @@ snapshots:
     dependencies:
       queue-microtask: 1.2.3
 
-  satori@0.66.1:
+  satori@0.67.0:
     dependencies:
       '@shuding/opentype.js': 1.4.0-beta.0
       css-background-parser: 0.1.0
