@@ -33,7 +33,7 @@
     "@types/node": "22.20.8",
     "markuplint": "5.10.0",
     "npm-run-all2": "9.1.0",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": ">=22.24.0"
