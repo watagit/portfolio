@@ -15,7 +15,7 @@ const loadFonts = async () => {
     "files",
   );
   const files = (await readdir(dir)).filter((file) =>
-    file.endsWith("-700-normal.woff"),
+    /-700-normal(-\d+)?\.woff2$/.test(file),
   );
   return Promise.all(
     files.map(async (file) => ({
