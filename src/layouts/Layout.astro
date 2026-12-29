@@ -25,6 +25,10 @@ const ogImageUrl = new URL(ogImagePath, Astro.site);
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="format-detection"
+      content="telephone=no, address=no, date=no, email=no"
+    />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/x-icon" href="/favicons/favicon.ico" />
     <link rel="apple-touch-icon" href="/favicons/apple-touch-icon.png" />
