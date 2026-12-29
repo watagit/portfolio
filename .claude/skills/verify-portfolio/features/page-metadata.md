@@ -6,7 +6,7 @@ The page identifies itself in browser tabs and link previews: title `Wataru Ono`
 
 - `meta-title` the document title is `Wataru Ono`.
 - `meta-description` `<meta name="description">` and `og:description` are `Wataru Ono's portfolio page`.
-- `meta-og` `og:type` is `website`, `og:url` and `<link rel=canonical>` are `https://onwtr.dev/`, `og:title` is `Wataru Ono`, `og:image` is `https://onwtr.dev/og.png`, and `twitter:card` is `summary_large_image`.
+- `meta-og` `og:type` is `website`, `og:url` and `<link rel=canonical>` are `https://www.onwtr.dev/`, `og:title` is `Wataru Ono`, `og:image` is `https://www.onwtr.dev/og.png`, and `twitter:card` is `summary_large_image`.
 - `meta-favicon` `/favicons/favicon.ico` is linked and served.
 - `meta-icons` `/favicons/apple-touch-icon.png`, `/favicons/site.webmanifest` and `/og.png` are served.
 
@@ -29,5 +29,5 @@ Preconditions:
 ## Gotchas
 
 - Do not check the favicon with an in-page `fetch()` in `probe`: while external requests are blocked, Chromium fails `fetch("/favicons/favicon.ico")` with `Failed to fetch` even though the file is served. `asset` fetches outside the page and is not affected.
-- `og:image` and `og:url` are absolute URLs on `https://onwtr.dev`, built from `site` in `astro.config.mjs`. Check that the same path is served locally; the deployed file is outside what this skill can prove.
-- Real preview cards depend on the deployed `site` (`https://onwtr.dev`) and the social network's cache; local verification proves the tags, not how a given network renders them.
+- `og:image` and `og:url` are absolute URLs on `https://www.onwtr.dev`, built from `site` in `astro.config.mjs`. Check that the same path is served locally; the deployed file is outside what this skill can prove.
+- Real preview cards depend on the deployed `site` (`https://www.onwtr.dev`) and the social network's cache; local verification proves the tags, not how a given network renders them.
