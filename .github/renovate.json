@@ -3,13 +3,14 @@
   "extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
   "rangeStrategy": "bump",
   "minimumReleaseAge": "3 days",
-  "automerge": true,
+  "automerge": false,
   "platformAutomerge": true,
   "packageRules": [
     {
-      "description": "Require manual review for major updates",
-      "matchUpdateTypes": ["major"],
-      "automerge": false
+      "description": "Automerge only minor and patch updates of devDependencies",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "automerge": true
     },
     {
       "description": "Pin Node.js to v22 until Vercel supports v24",
