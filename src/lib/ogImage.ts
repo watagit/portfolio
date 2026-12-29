@@ -57,12 +57,23 @@ export const renderOgImage = async ({
             type: "div",
             props: {
               style: {
-                display: "block",
-                lineClamp: 3,
-                fontSize: 64,
-                lineHeight: 1.4,
+                display: "flex",
+                flexGrow: 1,
+                alignItems: "center",
+                paddingBottom: 40,
               },
-              children: title,
+              children: {
+                type: "div",
+                props: {
+                  style: {
+                    display: "block",
+                    lineClamp: 3,
+                    fontSize: 64,
+                    lineHeight: 1.4,
+                  },
+                  children: title,
+                },
+              },
             },
           },
           {
@@ -74,7 +85,7 @@ export const renderOgImage = async ({
                 borderTop: "2px solid #d9d9d9",
                 fontSize: 28,
               },
-              children: "Wataru Ono",
+              children: "what_a_pon",
             },
           },
         ],
