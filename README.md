@@ -20,6 +20,10 @@ pnpm lint     # Biome / markuplint / tsc
 - `src/domain/` にそのデータの型、`src/component/` に表示コンポーネントがあります
 - 画像は `src/assets/` に置き、`astro:assets` で webp に変換して配信します
 
+## アクセス解析
+
+[Vercel Web Analytics](https://vercel.com/docs/analytics) で全ページの閲覧数を計測しています。記事ごとの閲覧数は Vercel ダッシュボードの Analytics の Pages で確認できます。計測には、Vercel のプロジェクト側で Web Analytics を有効にしておく必要があります。
+
 ## テスト
 
 Vercel の Preview デプロイに対して Playwright + Argos でビジュアルリグレッションテストを実行します。詳細は [docs/visual-regression-testing.md](docs/visual-regression-testing.md) を参照してください。
