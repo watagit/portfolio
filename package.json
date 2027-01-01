@@ -18,7 +18,7 @@
     "lint:text": "textlint \"src/content/**/*.md\""
   },
   "dependencies": {
-    "@fontsource/noto-sans-jp": "6.0.0",
+    "@fontsource/noto-sans-jp": "6.0.1",
     "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.5",
     "@vercel/analytics": "2.0.1",
