@@ -198,8 +198,8 @@ importers:
         specifier: 2.0.1
         version: 2.0.1
       astro:
-        specifier: 7.5.4
-        version: 7.5.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
+        specifier: 7.5.5
+        version: 7.5.5(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1)
       satori:
         specifier: 0.67.2
         version: 0.67.2
@@ -1579,8 +1579,8 @@ packages:
     resolution: {integrity: sha512-Q+JC7Whu8HhmTdBph/Tq59IoRtoy6KAm5zzPv00WdujX82lbAL8K7WVjne7vdCsAmbF4AYaDOPyO3k0kl8qIrw==}
     engines: {node: '>=0.10.0'}
 
-  astro@7.5.4:
-    resolution: {integrity: sha512-q+je61ewsDfRQDfDWuK2SUetcvRPvmu93o8w89wuk7NePVxePsj9bthwViUsTmeLIdJ3rtBiPu8sAPdx/fGdaw==}
+  astro@7.5.5:
+    resolution: {integrity: sha512-vPxGQhnruSR17WgLkh49xVuyiJsj6FIhF/QYocqws2H4yK1I5td9LVAUOeVPORxXkw7s4qtsnzr9n7IXk6vgsw==}
     engines: {node: '>=22.23.4', npm: '>=9.6.5', pnpm: '>=7.1.0'}
     hasBin: true
     peerDependencies:
@@ -5101,7 +5101,7 @@ snapshots:
 
   assign-symbols@1.0.0: {}
 
-  astro@7.5.4(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1):
+  astro@7.5.5(@types/node@22.20.8)(jiti@2.7.0)(yaml@2.9.1):
     dependencies:
       '@astrojs/compiler-rs': 0.6.0
       '@astrojs/internal-helpers': 0.14.1
